@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String   @db.VarChar(255)
+  description     String   @db.Text
+  longDescription String?  @db.Text
+  price           Float
+  originalPrice   Float?
+  image           String   @default("") @db.VarChar(500)
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id])
+  rating          Float    @default(0)
+  reviewCount     Int      @default(0)
+  inStock         Boolean  @default(true)
+  condition       String   @default("new") @db.VarChar(50)
+  specs           String?  @db.Text
+  featured        Boolean  @default(false)
+  newArrival      Boolean  @default(false)
+  dealOfDay       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+  @@index([slug])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @db.VarChar(100)
+  slug        String    @unique
+  description String    @db.VarChar(500)
+  icon        String    @db.VarChar(50)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  firstName  String      @db.VarChar(100)
+  lastName   String      @db.VarChar(100)
+  email      String      @db.VarChar(255)
+  phone      String      @db.VarChar(20)
+  address    String      @db.VarChar(500)
+  city       String      @db.VarChar(100)
+  province   String      @db.VarChar(50)
+  postalCode String      @db.VarChar(10)
+  payment    String      @db.VarChar(50)
+  subtotal   Float
+  delivery   Float
+  total      Float
+  status     String      @default("pending") @db.VarChar(50)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  items      OrderItem[]
+
+  @@index([email])
+  @@index([status])
+}
+
+model OrderItem {
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product @relation(fields: [productId], references: [id])
+  productName String  @db.VarChar(255)
+  price       Float
+  quantity    Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String   @db.VarChar(255)
+  name      String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+}

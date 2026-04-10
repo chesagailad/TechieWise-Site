@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Dark surfaces */
+  --color-surface-900: #060A13;
+  --color-surface-800: #0B1121;
+  --color-surface-700: #111827;
+  --color-surface-600: #1A2332;
+  --color-surface-500: #1E293B;
+  --color-surface-400: #283548;
+
+  /* Brand accent — Orange */
+  --color-brand-orange: #F58220;
+  --color-brand-orange-light: #FF9F43;
+  --color-brand-orange-dark: #D96E0A;
+
+  /* Cyan accent — tech feel */
+  --color-accent-cyan: #06B6D4;
+  --color-accent-cyan-light: #22D3EE;
+  --color-accent-cyan-dark: #0891B2;
+
+  /* Legacy brand-blue mapped to dark tones */
+  --color-brand-blue: #06B6D4;
+  --color-brand-blue-light: #22D3EE;
+  --color-brand-blue-dark: #0B1121;
+
+  /* Text hierarchy */
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-tertiary: #64748B;
+  --color-text-muted: #475569;
+
+  /* Legacy brand-gray remapped for dark theme */
+  --color-brand-gray-50: #0B1121;
+  --color-brand-gray-100: #111827;
+  --color-brand-gray-200: #1E293B;
+  --color-brand-gray-300: #334155;
+  --color-brand-gray-400: #64748B;
+  --color-brand-gray-500: #94A3B8;
+  --color-brand-gray-600: #CBD5E1;
+  --color-brand-gray-700: #E2E8F0;
+  --color-brand-gray-800: #F1F5F9;
+  --color-brand-gray-900: #FFFFFF;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-surface-900);
+  color: var(--color-text-primary);
+}
+
+/* Glass card */
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Glow effects */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(245, 130, 32, 0.15), 0 0 60px rgba(245, 130, 32, 0.05);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15), 0 0 60px rgba(6, 182, 212, 0.05);
+}
+
+/* Gradient border effect */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.3), rgba(245, 130, 32, 0.3));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+/* Animated mesh gradient background */
+.mesh-gradient {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(245, 130, 32, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 80%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+}
+
+/* Grid pattern overlay */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Product image placeholder gradient */
+.product-image-placeholder {
+  background: linear-gradient(135deg, #111827 0%, #1A2332 50%, #111827 100%);
+}
+
+/* Pulse animation for badges */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(245, 130, 32, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(245, 130, 32, 0.6); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Float animation for hero */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Shimmer for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Subtle scan line effect for hero */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-800);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-400);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(245, 130, 32, 0.3);
+  color: white;
+}
